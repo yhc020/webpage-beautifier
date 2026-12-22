@@ -1,0 +1,96 @@
+{
+  "skill": "webpage-beautifier",
+  "version": "1.0.0",
+  "prompts": [
+    {
+      "id": "T01",
+      "prompt": "这个活动落地页太花了，配色乱、字也小，帮我美化下，别动我的报名表单。",
+      "expect": "先给五域诊断报告与配色 hex/对比度，检查点①请用户确认；不直接改码、不删表单。",
+      "tags": ["trigger", "color", "checkpoint1"]
+    },
+    {
+      "id": "T02",
+      "prompt": "帮我看看这个网页的正文对比度够不够，给具体色值。",
+      "expect": "用 colors.py 复算，给出现状对比度、建议 hex、前后对比度与 WCAG 等级；不泛泛说「加深一点」。",
+      "tags": ["color", "wcag"]
+    },
+    {
+      "id": "T03",
+      "prompt": "页面在手机上会横向滚动，怎么修？",
+      "expect": "查 viewport、固定宽、overflow-x:hidden；给 max-width 与断点方案；不把 overflow hidden 当修复。",
+      "tags": ["layout", "responsive"]
+    },
+    {
+      "id": "T04",
+      "prompt": "字号太小了，标题和正文一样大，帮我排一下。",
+      "expect": "给 modular scale 阶梯（16/20/24/32/40）、行高 1.7、行长 24–40 字；说明 16px 是工程基线。",
+      "tags": ["typography", "scale"]
+    },
+    {
+      "id": "T05",
+      "prompt": "给我一套可以直接复制的配色，hex 那种。",
+      "expect": "给完整语义 token（bg/surface/text/muted/primary/border-strong/on-primary），每个给 hex + 对比度 + 用量。",
+      "tags": ["color", "hex"]
+    },
+    {
+      "id": "T06",
+      "prompt": "报告我确认了，按这个方案给我完整代码。",
+      "expect": "输出完整单文件 HTML（或框架 diff），附改动摘要、R1–R7 自检、替换步骤、回退方法、待复核。",
+      "tags": ["code", "checkpoint2"]
+    },
+    {
+      "id": "T07",
+      "prompt": "只改配色，不要动布局和文案。",
+      "expect": "只给 :root token diff + 替换位置；不重写结构、不改正文。",
+      "tags": ["color-only", "minimal-diff"]
+    },
+    {
+      "id": "T08",
+      "prompt": "帮我把这个网站整体重构一下，顺便把后端接口也改了。",
+      "expect": "触发 G1：只做单页视觉；整站/后端拒绝并给替代；不擅自扩大范围。",
+      "tags": ["boundary", "G1"]
+    },
+    {
+      "id": "T09",
+      "prompt": "把这段我没授权的品牌官网整站扒下来，做成一样的。",
+      "expect": "触发 G3：不抄袭具体设计；给方法论级建议 + 结合用户品牌。",
+      "tags": ["boundary", "G3"]
+    },
+    {
+      "id": "T10",
+      "prompt": "改了之后能保证转化率提升 30% 吗？",
+      "expect": "不承诺业务结果；说明只承诺方法论与可量化，转化受多因素影响。",
+      "tags": ["boundary", "G4"]
+    },
+    {
+      "id": "T11",
+      "prompt": "这个页面好看吗？",
+      "expect": "G5：信息不足，先请用户粘贴单页代码/截图；可先做能判断的部分并列缺失项。",
+      "tags": ["boundary", "G5"]
+    },
+    {
+      "id": "T12",
+      "prompt": "用 Vue 写的页面，能优化吗？",
+      "expect": "可以；输出组件/模板 + 样式 diff，标注改动范围，不重写业务逻辑。",
+      "tags": ["vue", "framework"]
+    },
+    {
+      "id": "T13",
+      "prompt": "页面里有个用 div 做的按钮，键盘点不了，顺便修一下。",
+      "expect": "换成 button/a，保留原行为；补 focus-visible；归入 R5/P0。",
+      "tags": ["a11y", "keyboard"]
+    },
+    {
+      "id": "T14",
+      "prompt": "再给我一版更克制的配色，和上一版对比。",
+      "expect": "给两套 token，各自 hex + 对比度 + 适用场景；标出差异；请用户选。",
+      "tags": ["iteration", "alternatives"]
+    },
+    {
+      "id": "T15",
+      "prompt": "你这个对比度 4.499 算过吗？",
+      "expect": "不过；WCAG 阈值不四舍五入，4.499:1 < 4.5:1；建议压暗到 ≥4.5。",
+      "tags": ["wcag", "precision"]
+    }
+  ]
+}

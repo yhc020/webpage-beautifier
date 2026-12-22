@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+
+# Build artifacts
+dist/
+demo-out/
+*.zip
+SHA256SUMS.txt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+
+# Local audit outputs
+audit.json
+audit.md
+audit.delivery.json
+report.md

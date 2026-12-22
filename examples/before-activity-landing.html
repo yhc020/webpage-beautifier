@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>乡村儿童阅读计划</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Microsoft YaHei", Arial; font-size: 12px; color: #999999; background: #f5f5f5; width: 1200px; margin: 0 auto; }
+  .top { background: #1e90ff; height: 60px; padding: 13px 27px; }
+  .top .logo { color: #ffffff; font-size: 18px; float: left; }
+  .top .menu { float: right; }
+  .top .menu a { color: #ffffff; margin-left: 13px; text-decoration: none; font-size: 12px; }
+  .hero { background: #ffffff; padding: 27px 37px; }
+  .hero h1 { color: #ff4500; font-size: 24px; margin-bottom: 13px; }
+  .hero p { color: #999999; line-height: 1.2; font-size: 12px; width: 1100px; }
+  .btn-red { background: #ff4500 !important; color: #ffffff; padding: 9px 15px; border: none; margin-top: 13px; cursor: pointer; }
+  .btn-purple { background: #8a2be2; color: #ffffff; padding: 7px 12px; border: none; margin-top: 13px; cursor: pointer; }
+  .stats { padding: 37px 27px; background: #e8f0fe; }
+  .stats div { display: inline-block; width: 300px; margin-right: 27px; }
+  .stats strong { color: #32cd32; font-size: 24px; }
+  .stats span { color: #999999; font-size: 12px; }
+  .section { padding: 27px 37px; background: #ffffff; margin-top: 13px; }
+  .section h2 { color: #ff8c00; font-size: 18px; margin-bottom: 13px; }
+  .section p { color: #999999; line-height: 1.2; font-size: 12px; }
+  .cards { margin-top: 27px; }
+  .card { display: inline-block; width: 340px; margin-right: 27px; background: #fff0f5; padding: 13px; border: 3px solid #ff69b4; border-radius: 3px; box-shadow: 0 0 4px #ff69b4; }
+  .card h3 { color: #8a2be2; font-size: 14px; margin-bottom: 9px; }
+  .card p { color: #999999; font-size: 12px; line-height: 1.2; }
+  .story { background: #f0fff0; padding: 27px 37px; margin-top: 13px; }
+  .story h2 { color: #32cd32; font-size: 18px; margin-bottom: 13px; }
+  .story p { color: #999999; font-size: 12px; line-height: 1.2; }
+  .signup { background: #ffffff; padding: 37px; margin-top: 13px; }
+  .signup h2 { color: #1e90ff; font-size: 18px; margin-bottom: 13px; }
+  .signup label { color: #999999; font-size: 12px; display: block; margin-top: 9px; }
+  .signup input, .signup select, .signup textarea { border: 1px solid #ff69b4; padding: 3px; width: 400px; font-size: 12px; }
+  .signup button { background: #ff8c00; color: #ffffff; border: none; padding: 7px 13px; margin-top: 13px; font-size: 12px; }
+  .footer { background: #1e90ff; color: #ffffff; padding: 13px 27px; font-size: 12px; margin-top: 13px; }
+  .footer a { color: #ff69b4; }
+  .clear { clear: both; }
+</style>
+</head>
+<body>
+  <div class="top">
+    <div class="logo">乡村儿童阅读计划</div>
+    <div class="menu">
+      <a href="#about">项目介绍</a>
+      <a href="#story">受益故事</a>
+      <a href="#signup">立即报名</a>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <div class="hero">
+    <h1>让每一本好书，抵达乡村孩子的课桌</h1>
+    <p>我们为云南、贵州、甘肃 120 所乡村小学建立班级图书角，每个图书角配 120 册适龄读物，并培训本地教师开展每周一节阅读课。项目已持续 6 年，累计服务 3.8 万名儿童，图书借阅率从 11% 提升到 76%。</p>
+    <button class="btn-red" onclick="location.href='#signup'">我要报名志愿者</button>
+    <button class="btn-purple" onclick="location.href='#signup'">捐赠图书</button>
+  </div>
+
+  <div class="stats">
+    <div><strong>120</strong><span> 所乡村小学</span></div>
+    <div><strong>3.8万</strong><span> 名受益儿童</span></div>
+    <div><strong>76%</strong><span> 图书借阅率</span></div>
+  </div>
+
+  <div class="section" id="about">
+    <h2>项目介绍</h2>
+    <p>项目从 2019 年启动，先在两所村小试点，随后扩展到 120 所。我们与当地教育局、学校共同筛选书目，优先补充图画书、科普书和儿童文学，避免不适合儿童阅读的旧书与教辅。每个学期，项目团队会到校回访一次，核对图书上架、借阅登记与阅读课开展情况。</p>
+    <div class="cards">
+      <div class="card">
+        <h3>配书</h3>
+        <p>按年级配比选书，低年级以图画书为主，高年级增加科普与文学，每班 120 册。</p>
+      </div>
+      <div class="card">
+        <h3>培训</h3>
+        <p>每学期两次教师工作坊，提供阅读课教案与共读方法，教师可自愿参加。</p>
+      </div>
+      <div class="card">
+        <h3>回访</h3>
+        <p>每学期一次到校回访，核对借阅记录，收集学生与教师的反馈并调整书目。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="story" id="story">
+    <h2>受益故事</h2>
+    <p>云南昭通一所村小的李老师说，图书角开放后，孩子们午休时会自己排队借书。五年级的小芸把《夏洛的网》读了三遍，在作文里写「我也想做一只会写字的蜘蛛」。这样的变化，比任何数据都更让我们确信：书到了孩子手上，阅读才会真正发生。</p>
+  </div>
+
+  <div class="signup" id="signup">
+    <h2>报名成为阅读志愿者</h2>
+    <form action="/signup" method="post">
+      <label>姓名</label>
+      <input type="text" name="name">
+      <label>手机号</label>
+      <input type="tel" name="phone">
+      <label>邮箱</label>
+      <input type="email" name="email">
+      <label>参与方式</label>
+      <select name="role">
+        <option value="volunteer">线上伴读志愿者</option>
+        <option value="donate">捐赠图书</option>
+        <option value="teacher">乡村教师培训</option>
+      </select>
+      <label>想说的话</label>
+      <textarea name="message" rows="3"></textarea>
+      <button type="submit">提交报名</button>
+    </form>
+  </div>
+
+  <div class="footer">
+    <p>主办：乡村儿童阅读计划项目组　合作：云南省昭通市、贵州省毕节市、甘肃省定西市当地教育局</p>
+    <p>联系我们：reading@example.org　<a href="#about">项目介绍</a>　<a href="#signup">立即报名</a></p>
+  </div>
+</body>
+</html>

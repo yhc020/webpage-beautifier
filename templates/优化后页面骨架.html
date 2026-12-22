@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="一句话说明页面（60–120 字，别堆关键词）">
+<title>页面标题 · 品牌</title>
+<style>
+  /* 1) tokens：把 templates/tokens.css 的 :root 段整段粘到这里 */
+  :root {
+    --color-bg: #ffffff;
+    --color-surface: #f6f7f9;
+    --color-border: #dde0e3;
+    --color-border-strong: #838d95;
+    --color-text: #1f2933;
+    --color-text-muted: #5a6573;
+    --color-primary: #0071e0;
+    --color-primary-hover: #005cb7;
+    --color-on-primary: #ffffff;
+    --color-accent: #b3600f;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+      "Hiragino Sans GB", "Microsoft YaHei", "Source Han Sans SC",
+      "Noto Sans CJK SC", sans-serif;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.25rem;
+    --text-2xl: 2rem;
+    --text-3xl: clamp(2.25rem, 1.6rem + 2.8vw, 3rem);
+    --leading-tight: 1.2;
+    --leading-body: 1.7;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-6: 32px;
+    --space-8: 48px;
+    --space-9: 64px;
+    --space-10: 96px;
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --shadow-sm: 0 1px 2px rgba(31, 41, 51, 0.06);
+    --container: 1160px;
+    --gutter: clamp(20px, 5vw, 40px);
+    --header-h: 72px;
+  }
+
+  /* 2) reset & base */
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    color: var(--color-text);
+    background: var(--color-bg);
+  }
+  h1, h2, h3, p { margin: 0; }
+  a { color: var(--color-primary); text-underline-offset: .18em; }
+  :focus-visible { outline: 3px solid var(--color-primary); outline-offset: 2px; }
+
+  /* 3) layout */
+  .container {
+    width: 100%; max-width: var(--container);
+    margin-inline: auto; padding-inline: var(--gutter);
+  }
+  .skip-link {
+    position: absolute; left: var(--space-4); top: -100px;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-primary); color: var(--color-on-primary);
+    border-radius: var(--radius-sm); text-decoration: none;
+  }
+  .skip-link:focus { top: var(--space-4); }
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,.96);
+    border-bottom: 1px solid var(--color-border);
+  }
+  .site-header__inner {
+    display: flex; align-items: center; gap: var(--space-6);
+    min-height: var(--header-h);
+  }
+  .site-nav { display: flex; gap: var(--space-5); margin-left: auto; }
+  .site-nav a {
+    min-height: 44px; display: inline-flex; align-items: center;
+    font-size: var(--text-sm); color: var(--color-text-muted); text-decoration: none;
+  }
+
+  /* 4) components */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 48px; padding: 0 var(--space-5);
+    border: 1px solid transparent; border-radius: var(--radius-md);
+    font-size: var(--text-base); font-weight: 600; line-height: 1.2;
+    text-decoration: none; cursor: pointer;
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+  .btn--primary { background: var(--color-primary); color: var(--color-on-primary); }
+  .btn--primary:hover { background: var(--color-primary-hover); color: var(--color-on-primary); }
+  .btn--ghost { color: var(--color-text); border-color: var(--color-border-strong); }
+  .hero { padding-block: clamp(48px, 7vw, 88px); background: var(--color-surface); }
+  .hero h1 { max-width: 13em; font-size: var(--text-3xl); line-height: var(--leading-tight); }
+  .lead { max-width: 34em; margin-top: var(--space-5); font-size: var(--text-lg); color: var(--color-text-muted); }
+  .section { padding-block: clamp(56px, 8vw, var(--space-10)); }
+  .prose { max-width: 40em; }
+  .cards {
+    display: grid; gap: var(--space-5); margin-top: var(--space-7);
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  }
+  .card {
+    padding: var(--space-5); background: var(--color-bg);
+    border: 1px solid var(--color-border); border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+  }
+  .field { display: grid; gap: var(--space-2); }
+  .field__label { font-size: var(--text-sm); font-weight: 600; }
+  .field__control {
+    width: 100%; min-height: 48px; padding: var(--space-3) var(--space-4);
+    border: 1px solid var(--color-border-strong); border-radius: var(--radius-sm);
+    font: inherit; background: var(--color-bg);
+  }
+  .field__control:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(0,113,224,.22); }
+
+  /* 5) responsive */
+  @media (max-width: 768px) {
+    .site-header { position: static; }
+    .site-header__inner { flex-wrap: wrap; padding-block: var(--space-3); }
+    .site-nav { order: 3; width: 100%; margin-left: 0; overflow-x: auto; }
+  }
+
+  /* 6) motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="#top">品牌名</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a href="#about">关于</a>
+        <a href="#contact">联系</a>
+      </nav>
+      <a class="btn btn--primary btn--sm" href="#contact">主行动</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container">
+        <h1 id="hero-title">一句话主标题，控制在两行内</h1>
+        <p class="lead">一段导语，说明「你是谁、为谁解决什么」，不超过三行。</p>
+        <p style="margin-top:var(--space-6)">
+          <a class="btn btn--primary" href="#contact">主行动</a>
+          <a class="btn btn--ghost" href="#about">次行动</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container">
+        <h2 id="about-title">分区标题</h2>
+        <div class="prose">
+          <p>正文放在 40em 容器里；中文 24–40 字一行，行高 1.7。</p>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>卡片标题</h3>
+            <p style="margin-top:var(--space-3);color:var(--color-text-muted)">卡片说明，2–4 行。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container" style="max-width:var(--container-narrow, 860px)">
+        <h2 id="contact-title">联系 / 报名</h2>
+        <form class="card" action="/submit" method="post" style="margin-top:var(--space-6)">
+          <div class="field">
+            <label class="field__label" for="name">姓名</label>
+            <input class="field__control" id="name" name="name" type="text" autocomplete="name">
+          </div>
+          <p style="margin-top:var(--space-6)">
+            <button class="btn btn--primary" type="submit">提交</button>
+          </p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="padding-block:var(--space-8);border-top:1px solid var(--color-border)">
+    <div class="container">
+      <p style="color:var(--color-text-muted);font-size:var(--text-sm)">© 品牌名 · 联系方式</p>
+    </div>
+  </footer>
+</body>
+</html>
